@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAP Business One Training System - ระบบฝึกอบรม SAP B1 สำหรับธุรกิจเนื้อสุกร</title>
+    <style>
+        /* SAP Business One Official Theme */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 11px;
+            background-color: #F5F5F5;
+            color: #333;
+            overflow: hidden;
+        }
+
+        /* Main Application Container */
+        .sap-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #F5F5F5;
+        }
+
+        /* SAP Header */
+        .sap-header {
+            background: #2E4A87;
+            color: white;
+            padding: 2px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 32px;
+        }
+
+        .sap-logo {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .sap-user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 11px;
+        }
+
+        /* Main Menu Bar */
+        .sap-menubar {
+            background: #F0F0F0;
+            border-bottom: 1px solid #CCCCCC;
+            display: flex;
+            height: 24px;
+        }
+
+        .sap-menu-item {
+            padding: 4px 12px;
+            cursor: pointer;
+            border-right: 1px solid #DDD;
+            position: relative;
+        }
+
+        .sap-menu-item:hover {
+            background: #E1EFFE;
+        }
+
+        /* Toolbar */
+        .sap-toolbar {
+            background: #F0F0F0;
+            border-bottom: 1px solid #CCCCCC;
+            padding: 2px;
+            display: flex;
+            gap: 2px;
+            height: 32px;
+        }
+
+        .toolbar-btn {
+            width: 28px;
+            height: 28px;
+            border: 1px solid #CCC;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .toolbar-btn:hover {
+            background: #E1EFFE;
+            border-color: #4A7EBB;
+        }
+
+        .toolbar-separator {
+            width: 1px;
+            background: #CCC;
+            margin: 0 2px;
+        }
+
+        /* Main Content Area */
+        .sap-content {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Navigation Tree */
+        .sap-nav-tree {
+            width: 250px;
+            background: white;
+            border-right: 1px solid #CCCCCC;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .nav-module {
+            margin-bottom: 5px;
+        }
+
+        .nav-module-header {
+            font-weight: bold;
+            color: #2E4A87;
+            cursor: pointer;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-module-header:hover {
+            background: #E1EFFE;
+        }
+
+        .nav-module-items {
+            margin-left: 20px;
+            display: none;
+        }
+
+        .nav-module.expanded .nav-module-items {
+            display: block;
+        }
+
+        .nav-item {
+            padding: 3px 5px;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .nav-item:hover {
+            background: #E1EFFE;
+            color: #2E4A87;
+        }
+
+        /* Main Work Area */
+        .sap-work-area {
+            flex: 1;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Cockpit Dashboard */
+        .cockpit {
+            padding: 20px;
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .cockpit-header {
+            font-size: 18px;
+            color: #2E4A87;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .cockpit-widgets {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .widget {
+            border: 1px solid #DDD;
+            border-radius: 4px;
+            padding: 15px;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .widget-header {
+            font-weight: bold;
+            color: #2E4A87;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .widget-content {
+            font-size: 11px;
+        }
+
+        .kpi-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2E4A87;
+            margin: 10px 0;
+        }
+
+        /* SAP Forms */
+        .sap-form {
+            display: none;
+            height: 100%;
+            overflow-y: auto;
+            background: #F5F5F5;
+        }
+
+        .form-header {
+            background: white;
+            border-bottom: 1px solid #CCC;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .form-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #2E4A87;
+        }
+
+        .form-toolbar {
+            display: flex;
+            gap: 5px;
+        }
+
+        .form-btn {
+            padding: 4px 12px;
+            border: 1px solid #CCC;
+            background: #F0F0F0;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .form-btn:hover {
+            background: #E1EFFE;
+        }
+
+        .form-content {
+            padding: 15px;
+            background: white;
+            margin: 10px;
+            border: 1px solid #CCC;
+        }
+
+        /* Form Fields */
+        .form-group {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-label {
+            width: 120px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-input {
+            flex: 1;
+            padding: 4px;
+            border: 1px solid #CCC;
+            font-size: 11px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .form-input:focus {
+            border-color: #4A7EBB;
+            outline: none;
+        }
+
+        /* Orange Link Arrow */
+        .link-arrow {
+            color: #FFA500;
+            cursor: pointer;
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        /* SAP Grid */
+        .sap-grid {
+            border: 1px solid #CCC;
+            margin-top: 15px;
+            overflow-x: auto;
+        }
+
+        .grid-header {
+            background: #F0F0F0;
+            display: flex;
+            border-bottom: 2px solid #CCC;
+        }
+
+        .grid-cell {
+            padding: 5px 8px;
+            border-right: 1px solid #DDD;
+            min-width: 100px;
+            font-weight: bold;
+        }
+
+        .grid-row {
+            display: flex;
+            border-bottom: 1px solid #EEE;
+        }
+
+        .grid-row:hover {
+            background: #E1EFFE;
+        }
+
+        .grid-row.selected {
+            background: #4A7EBB;
+            color: white;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #CCC;
+            margin-bottom: 15px;
+        }
+
+        .tab {
+            padding: 8px 16px;
+            background: #F0F0F0;
+            border: 1px solid #CCC;
+            border-bottom: none;
+            cursor: pointer;
+            margin-right: 2px;
+        }
+
+        .tab.active {
+            background: white;
+            font-weight: bold;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Status Bar */
+        .sap-statusbar {
+            background: #F0F0F0;
+            border-top: 1px solid #CCC;
+            padding: 4px 10px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            height: 24px;
+        }
+
+        /* Training Features */
+        .training-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            z-index: 1000;
+        }
+
+        .training-panel {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border: 2px solid #2E4A87;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            max-width: 500px;
+            z-index: 1001;
+        }
+
+        .training-header {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2E4A87;
+            margin-bottom: 10px;
+        }
+
+        .training-content {
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .training-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .training-btn {
+            padding: 8px 20px;
+            background: #2E4A87;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .training-btn:hover {
+            background: #4A7EBB;
+        }
+
+        .highlight {
+            border: 3px solid #FFA500 !important;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 165, 0, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 165, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 165, 0, 0); }
+        }
+
+        /* Score Display */
+        .score-display {
+            position: fixed;
+            top: 60px;
+            right: 20px;
+            background: white;
+            border: 2px solid #2E4A87;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 999;
+        }
+
+        .score-header {
+            font-weight: bold;
+            color: #2E4A87;
+            margin-bottom: 10px;
+        }
+
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .score-total {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2E4A87;
+            text-align: center;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #DDD;
+        }
+
+        /* Modal Windows */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border: 1px solid #CCC;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 1002;
+            min-width: 400px;
+        }
+
+        .modal-header {
+            background: #2E4A87;
+            color: white;
+            padding: 8px 12px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close {
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            background: #F0F0F0;
+            padding: 10px;
+            text-align: right;
+            border-top: 1px solid #CCC;
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            background: white;
+            border: 1px solid #CCC;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 100;
+            min-width: 200px;
+        }
+
+        .dropdown-item {
+            padding: 8px 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #EEE;
+        }
+
+        .dropdown-item:hover {
+            background: #E1EFFE;
+        }
+
+        /* Search Box */
+        .search-box {
+            position: relative;
+            margin-left: auto;
+            margin-right: 10px;
+        }
+
+        .search-input {
+            padding: 4px 25px 4px 8px;
+            border: 1px solid #CCC;
+            font-size: 11px;
+            width: 200px;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+
+        /* Loading Spinner */
+        .loading {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #2E4A87;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sap-nav-tree {
+                display: none;
+            }
+            
+            .cockpit-widgets {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main SAP Container -->
+    <div class="sap-container">
+        <!-- Header -->
+        <div class="sap-header">
+            <div class="sap-logo">SAP Business One - Training System</div>
+            <div class="sap-user-info">
+                <span>Company: บริษัท เนื้อสุกรคุณภาพ จำกัด</span>
+                <span>User: trainee01</span>
+                <span>Mode: <span id="currentMode">Training</span></span>
+            </div>
+        </div>
+
+        <!-- Menu Bar -->
+        <div class="sap-menubar">
+            <div class="sap-menu-item" onclick="showDropdown('fileMenu', event)">File</div>
+            <div class="sap-menu-item" onclick="showDropdown('editMenu', event)">Edit</div>
+            <div class="sap-menu-item" onclick="showDropdown('viewMenu', event)">View</div>
+            <div class="sap-menu-item" onclick="showDropdown('dataMenu', event)">Data</div>
+            <div class="sap-menu-item" onclick="showDropdown('modulesMenu', event)">Modules</div>
+            <div class="sap-menu-item" onclick="showDropdown('toolsMenu', event)">Tools</div>
+            <div class="sap-menu-item" onclick="showDropdown('windowMenu', event)">Window</div>
+            <div class="sap-menu-item" onclick="showDropdown('helpMenu', event)">Help</div>
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="Enterprise Search...">
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="sap-toolbar">
+            <button class="toolbar-btn" onclick="setMode('add')" title="Add Mode (Ctrl+A)">➕</button>
+            <button class="toolbar-btn" onclick="setMode('find')" title="Find Mode (Ctrl+F)">🔍</button>
+            <button class="toolbar-btn" onclick="setMode('update')" title="Update Mode">✏️</button>
+            <div class="toolbar-separator"></div>
+            <button class="toolbar-btn" onclick="navigateFirst()" title="First Record">⏮️</button>
+            <button class="toolbar-btn" onclick="navigatePrev()" title="Previous Record">◀️</button>
+            <button class="toolbar-btn" onclick="navigateNext()" title="Next Record">▶️</button>
+            <button class="toolbar-btn" onclick="navigateLast()" title="Last Record">⏭️</button>
+            <div class="toolbar-separator"></div>
+            <button class="toolbar-btn" onclick="saveRecord()" title="Save/Update">💾</button>
+            <button class="toolbar-btn" onclick="cancelRecord()" title="Cancel">❌</button>
+            <div class="toolbar-separator"></div>
+            <button class="toolbar-btn" onclick="showHelp()" title="Help (F1)">❓</button>
+            <button class="toolbar-btn" onclick="toggleTraining()" title="Training Mode">🎓</button>
+            <button class="toolbar-btn" onclick="showScore()" title="View Score">🏆</button>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="sap-content">
+            <!-- Navigation Tree -->
+            <div class="sap-nav-tree">
+                <div class="nav-module" id="salesModule">
+                    <div class="nav-module-header" onclick="toggleModule('salesModule')">
+                        <span>▶</span> Sales - A/R
+                    </div>
+                    <div class="nav-module-items">
+                        <div class="nav-item" onclick="openForm('businessPartner')">Business Partner Master</div>
+                        <div class="nav-item" onclick="openForm('itemMaster')">Item Master Data</div>
+                        <div class="nav-item" onclick="openForm('priceList')">Price Lists</div>
+                        <div class="nav-item" onclick="openForm('salesQuotation')">Sales Quotation</div>
+                        <div class="nav-item" onclick="openForm('salesOrder')">Sales Order</div>
+                        <div class="nav-item" onclick="openForm('delivery')">Delivery</div>
+                        <div class="nav-item" onclick="openForm('arInvoice')">A/R Invoice</div>
+                        <div class="nav-item" onclick="openForm('incomingPayment')">Incoming Payment</div>
+                    </div>
+                </div>
+
+                <div class="nav-module" id="purchaseModule">
+                    <div class="nav-module-header" onclick="toggleModule('purchaseModule')">
+                        <span>▶</span> Purchasing - A/P
+                    </div>
+                    <div class="nav-module-items">
+                        <div class="nav-item" onclick="openForm('purchaseOrder')">Purchase Order</div>
+                        <div class="nav-item" onclick="openForm('goodsReceipt')">Goods Receipt PO</div>
+                        <div class="nav-item" onclick="openForm('apInvoice')">A/P Invoice</div>
+                        <div class="nav-item" onclick="openForm('outgoingPayment')">Outgoing Payment</div>
+                    </div>
+                </div>
+
+                <div class="nav-module" id="inventoryModule">
+                    <div class="nav-module-header" onclick="toggleModule('inventoryModule')">
+                        <span>▶</span> Inventory
+                    </div>
+                    <div class="nav-module-items">
+                        <div class="nav-item" onclick="openForm('inventoryTransfer')">Inventory Transfer</div>
+                        <div class="nav-item" onclick="openForm('inventoryCounting')">Inventory Counting</div>
+                        <div class="nav-item" onclick="openForm('inventoryReports')">Inventory Reports</div>
+                    </div>
+                </div>
+
+                <div class="nav-module" id="financeModule">
+                    <div class="nav-module-header" onclick="toggleModule('financeModule')">
+                        <span>▶</span> Financials
+                    </div>
+                    <div class="nav-module-items">
+                        <div class="nav-item" onclick="openForm('chartOfAccounts')">Chart of Accounts</div>
+                        <div class="nav-item" onclick="openForm('journalEntry')">Journal Entry</div>
+                        <div class="nav-item" onclick="openForm('financialReports')">Financial Reports</div>
+                    </div>
+                </div>
+
+                <div class="nav-module" id="trainingModule">
+                    <div class="nav-module-header" onclick="toggleModule('trainingModule')">
+                        <span>▶</span> Training Center
+                    </div>
+                    <div class="nav-module-items">
+                        <div class="nav-item" onclick="startScenario(1)">Scenario 1: เพิ่มลูกค้าและขาย</div>
+                        <div class="nav-item" onclick="startScenario(2)">Scenario 2: สั่งซื้อและรับของ</div>
+                        <div class="nav-item" onclick="startScenario(3)">Scenario 3: จัดการสต็อก</div>
+                        <div class="nav-item" onclick="viewProgress()">ดูความก้าวหน้า</div>
+                        <div class="nav-item" onclick="viewCertificate()">ใบประกาศนียบัตร</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Work Area -->
+            <div class="sap-work-area">
+                <!-- Cockpit Dashboard -->
+                <div class="cockpit" id="cockpit">
+                    <div class="cockpit-header">SAP Business One Cockpit - บริษัท เนื้อสุกรคุณภาพ จำกัด</div>
+                    <div class="cockpit-widgets">
+                        <div class="widget">
+                            <div class="widget-header">ยอดขายวันนี้</div>
+                            <div class="widget-content">
+                                <div class="kpi-value">฿125,480</div>
+                                <div style="color: green;">↑ 15% จากเมื่อวาน</div>
+                            </div>
+                        </div>
+                        <div class="widget">
+                            <div class="widget-header">ลูกค้า Top 5</div>
+                            <div class="widget-content">
+                                <div>1. ร้านอาหารจ่าหมูจุ่ม - ฿45,200</div>
+                                <div>2. โรงแรมกรุงเทพ - ฿38,500</div>
+                                <div>3. ตลาดสดเจริญกรุง - ฿28,300</div>
+                                <div>4. ร้านสุกี้ยากี้ - ฿22,100</div>
+                                <div>5. คุณสมใจ - ฿18,900</div>
+                            </div>
+                        </div>
+                        <div class="widget">
+                            <div class="widget-header">สินค้าคงคลัง</div>
+                            <div class="widget-content">
+                                <div>เนื้อสันคอนอก: 125 กก.</div>
+                                <div>เนื้อสันในใส: 98 กก.</div>
+                                <div>ซี่โครงอ่อน: 156 กก.</div>
+                                <div>หมูแฮม: 45 ชิ้น</div>
+                                <div style="color: red; margin-top: 10px;">⚠️ สินค้าใกล้หมด: ไส้กรอกเยอรมัน</div>
+                            </div>
+                        </div>
+                        <div class="widget">
+                            <div class="widget-header">งานที่ต้องทำวันนี้</div>
+                            <div class="widget-content">
+                                <div>✓ ออกใบเสนอราคา - โรงแรมหรูหรา (3)</div>
+                                <div>✓ รับของจาก โรงฆ่าสุกรแม่วงค์</div>
+                                <div>✓ ส่งของให้ ร้านสุกี้ยากี้</div>
+                                <div>✓ ตรวจนับสต็อคประจำสัปดาห์</div>
+                                <div>✓ ออกใบกำกับภาษี (5)</div>
+                            </div>
+                        </div>
+                        <div class="widget">
+                            <div class="widget-header">การเงินวันนี้</div>
+                            <div class="widget-content">
+                                <div>รับเงิน: ฿125,480</div>
+                                <div>จ่ายเงิน: ฿85,200</div>
+                                <div>เงินสดคงเหลือ: ฿458,900</div>
+                                <div style="margin-top: 10px;">ลูกหนี้ค้างชำระ: ฿235,600</div>
+                            </div>
+                        </div>
+                        <div class="widget">
+                            <div class="widget-header">Training Progress</div>
+                            <div class="widget-content">
+                                <div>Module เรียนแล้ว: 3/12</div>
+                                <div>คะแนนเฉลี่ย: 85%</div>
+                                <div>เวลาเรียน: 2 ชั่วโมง 15 นาที</div>
+                                <div style="margin-top: 10px;">
+                                    <button class="form-btn" onclick="continueLearning()">เรียนต่อ</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Business Partner Form -->
+                <div class="sap-form" id="businessPartnerForm">
+                    <div class="form-header">
+                        <div class="form-title">Business Partner Master Data</div>
+                        <div class="form-toolbar">
+                            <button class="form-btn" onclick="saveRecord()">OK</button>
+                            <button class="form-btn" onclick="cancelRecord()">Cancel</button>
+                        </div>
+                    </div>
+                    <div class="form-content">
+                        <div class="tabs">
+                            <div class="tab active" onclick="switchTab('general')">General</div>
+                            <div class="tab" onclick="switchTab('accounting')">Accounting</div>
+                            <div class="tab" onclick="switchTab('sales')">Sales</div>
+                            <div class="tab" onclick="switchTab('addresses')">Addresses</div>
+                        </div>
+                        
+                        <div class="tab-content active" id="general-tab">
+                            <div class="form-group">
+                                <label class="form-label">BP Code:</label>
+                                <input type="text" class="form-input" id="bpCode" placeholder="C20005">
+                                <span class="link-arrow" onclick="showBPList()">➤</span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">BP Name:</label>
+                                <input type="text" class="form-input" id="bpName" placeholder="ชื่อลูกค้า/ผู้ขาย">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">BP Type:</label>
+                                <select class="form-input" id="bpType">
+                                    <option value="C">Customer</option>
+                                    <option value="S">Supplier</option>
+                                    <option value="L">Lead</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Group:</label>
+                                <select class="form-input" id="bpGroup">
+                                    <option value="100">ลูกค้าทั่วไป</option>
+                                    <option value="101">ร้านอาหาร</option>
+                                    <option value="102">โรงแรม</option>
+                                    <option value="103">ตัวแทนจำหน่าย</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Currency:</label>
+                                <select class="form-input" id="currency">
+                                    <option value="THB">THB - Thai Baht</option>
+                                    <option value="USD">USD - US Dollar</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Contact Person:</label>
+                                <input type="text" class="form-input" id="contactPerson" placeholder="ชื่อผู้ติดต่อ">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Telephone 1:</label>
+                                <input type="text" class="form-input" id="phone1" placeholder="02-xxx-xxxx">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Mobile:</label>
+                                <input type="text" class="form-input" id="mobile" placeholder="08x-xxx-xxxx">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">E-Mail:</label>
+                                <input type="email" class="form-input" id="email" placeholder="email@company.com">
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="accounting-tab">
+                            <div class="form-group">
+                                <label class="form-label">Payment Terms:</label>
+                                <select class="form-input" id="paymentTerms">
+                                    <option value="COD">Cash on Delivery</option>
+                                    <option value="NET30">Net 30 Days</option>
+                                    <option value="NET60">Net 60 Days</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Credit Limit:</label>
+                                <input type="number" class="form-input" id="creditLimit" placeholder="100000">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Tax ID:</label>
+                                <input type="text" class="form-input" id="taxId" placeholder="0-0000-00000-00-0">
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="sales-tab">
+                            <div class="form-group">
+                                <label class="form-label">Sales Employee:</label>
+                                <select class="form-input" id="salesEmployee">
+                                    <option value="1">นายสมชาย ขายดี</option>
+                                    <option value="2">นางสาวสมหญิง ขายเก่ง</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Price List:</label>
+                                <select class="form-input" id="priceList">
+                                    <option value="BASE">ราคาปลีกทั่วไป</option>
+                                    <option value="WHOLESALE">ราคาส่ง</option>
+                                    <option value="VIP">ราคา VIP</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="addresses-tab">
+                            <div class="form-group">
+                                <label class="form-label">Bill To:</label>
+                                <textarea class="form-input" rows="3" id="billTo" placeholder="ที่อยู่สำหรับวางบิล"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Ship To:</label>
+                                <textarea class="form-input" rows="3" id="shipTo" placeholder="ที่อยู่สำหรับจัดส่ง"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sales Order Form -->
+                <div class="sap-form" id="salesOrderForm">
+                    <div class="form-header">
+                        <div class="form-title">Sales Order</div>
+                        <div class="form-toolbar">
+                            <button class="form-btn" onclick="saveRecord()">Add</button>
+                            <button class="form-btn" onclick="cancelRecord()">Cancel</button>
+                            <button class="form-btn" onclick="copyToDelivery()">Copy To → Delivery</button>
+                        </div>
+                    </div>
+                    <div class="form-content">
+                        <div class="form-group">
+                            <label class="form-label">Customer:</label>
+                            <input type="text" class="form-input" id="soCustomer" placeholder="C20001">
+                            <span class="link-arrow" onclick="showBPList()">➤</span>
+                            <input type="text" class="form-input" id="soCustomerName" readonly style="margin-left: 10px;">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Contact Person:</label>
+                            <input type="text" class="form-input" id="soContact" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Doc Number:</label>
+                            <input type="text" class="form-input" id="soDocNum" value="SO-2025-0001" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Posting Date:</label>
+                            <input type="date" class="form-input" id="soPostDate" value="2025-08-04">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Delivery Date:</label>
+                            <input type="date" class="form-input" id="soDeliveryDate" value="2025-08-05">
+                        </div>
+                        
+                        <div class="sap-grid">
+                            <div class="grid-header">
+                                <div class="grid-cell">#</div>
+                                <div class="grid-cell">Item No.</div>
+                                <div class="grid-cell">Description</div>
+                                <div class="grid-cell">Quantity</div>
+                                <div class="grid-cell">UoM</div>
+                                <div class="grid-cell">Unit Price</div>
+                                <div class="grid-cell">Discount %</div>
+                                <div class="grid-cell">Tax</div>
+                                <div class="grid-cell">Total</div>
+                            </div>
+                            <div id="soGridBody">
+                                <div class="grid-row">
+                                    <div class="grid-cell">1</div>
+                                    <div class="grid-cell"><input type="text" class="form-input" placeholder="PORK-001"></div>
+                                    <div class="grid-cell"><input type="text" class="form-input" readonly></div>
+                                    <div class="grid-cell"><input type="number" class="form-input" placeholder="10"></div>
+                                    <div class="grid-cell"><input type="text" class="form-input" value="KG" readonly></div>
+                                    <div class="grid-cell"><input type="number" class="form-input" placeholder="280"></div>
+                                    <div class="grid-cell"><input type="number" class="form-input" placeholder="0"></div>
+                                    <div class="grid-cell"><input type="text" class="form-input" value="7%" readonly></div>
+                                    <div class="grid-cell"><input type="number" class="form-input" readonly></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 20px; text-align: right;">
+                            <div class="form-group">
+                                <label class="form-label">Total Before Discount:</label>
+                                <input type="text" class="form-input" id="soSubtotal" readonly style="width: 150px; text-align: right;">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Discount:</label>
+                                <input type="text" class="form-input" id="soDiscount" style="width: 150px; text-align: right;">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Tax:</label>
+                                <input type="text" class="form-input" id="soTax" readonly style="width: 150px; text-align: right;">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" style="font-weight: bold; font-size: 14px;">Total:</label>
+                                <input type="text" class="form-input" id="soTotal" readonly style="width: 150px; text-align: right; font-weight: bold; font-size: 14px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item Master Form -->
+                <div class="sap-form" id="itemMasterForm">
+                    <div class="form-header">
+                        <div class="form-title">Item Master Data</div>
+                        <div class="form-toolbar">
+                            <button class="form-btn" onclick="saveRecord()">Add</button>
+                            <button class="form-btn" onclick="cancelRecord()">Cancel</button>
+                        </div>
+                    </div>
+                    <div class="form-content">
+                        <div class="tabs">
+                            <div class="tab active" onclick="switchTab('itemGeneral')">General</div>
+                            <div class="tab" onclick="switchTab('itemPurchasing')">Purchasing Data</div>
+                            <div class="tab" onclick="switchTab('itemSales')">Sales Data</div>
+                            <div class="tab" onclick="switchTab('itemInventory')">Inventory Data</div>
+                        </div>
+                        
+                        <div class="tab-content active" id="itemGeneral-tab">
+                            <div class="form-group">
+                                <label class="form-label">Item Code:</label>
+                                <input type="text" class="form-input" id="itemCode" placeholder="PORK-003">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Description:</label>
+                                <input type="text" class="form-input" id="itemDesc" placeholder="ชื่อสินค้า">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Item Group:</label>
+                                <select class="form-input" id="itemGroup">
+                                    <option value="100">เนื้อสด</option>
+                                    <option value="101">ผลิตภัณฑ์แปรรูป</option>
+                                    <option value="102">วัตถุดิบ</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">UoM Group:</label>
+                                <select class="form-input" id="uomGroup">
+                                    <option value="WEIGHT">น้ำหนัก</option>
+                                    <option value="PIECE">ชิ้น</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Inventory Item:</label>
+                                <input type="checkbox" id="inventoryItem" checked>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Sales Item:</label>
+                                <input type="checkbox" id="salesItem" checked>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Purchase Item:</label>
+                                <input type="checkbox" id="purchaseItem" checked>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="itemPurchasing-tab">
+                            <div class="form-group">
+                                <label class="form-label">Preferred Vendor:</label>
+                                <input type="text" class="form-input" id="preferredVendor" placeholder="V30001">
+                                <span class="link-arrow" onclick="showVendorList()">➤</span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Purchase UoM:</label>
+                                <select class="form-input" id="purchaseUom">
+                                    <option value="KG">กิโลกรัม</option>
+                                    <option value="BOX">กล่อง</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="itemSales-tab">
+                            <div class="form-group">
+                                <label class="form-label">Sales UoM:</label>
+                                <select class="form-input" id="salesUom">
+                                    <option value="KG">กิโลกรัม</option>
+                                    <option value="G100">100 กรัม</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Tax Code:</label>
+                                <select class="form-input" id="taxCode">
+                                    <option value="S7">VAT 7%</option>
+                                    <option value="S0">VAT 0%</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="itemInventory-tab">
+                            <div class="form-group">
+                                <label class="form-label">Min. Inventory:</label>
+                                <input type="number" class="form-input" id="minInventory" placeholder="10">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Max. Inventory:</label>
+                                <input type="number" class="form-input" id="maxInventory" placeholder="100">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Valuation Method:</label>
+                                <select class="form-input" id="valuationMethod">
+                                    <option value="FIFO">FIFO</option>
+                                    <option value="AVG">Moving Average</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="sap-statusbar">
+            <span>Ready</span>
+            <span>Company DB: PORK_BUSINESS_01</span>
+            <span>Server: Local Training</span>
+        </div>
+    </div>
+
+    <!-- Training Overlay -->
+    <div class="training-overlay" id="trainingOverlay"></div>
+    
+    <!-- Training Panel -->
+    <div class="training-panel" id="trainingPanel" style="display: none;">
+        <div class="training-header">Training Assistant</div>
+        <div class="training-content" id="trainingContent">
+            ยินดีต้อนรับสู่ SAP Business One Training System
+        </div>
+        <div class="training-buttons">
+            <button class="training-btn" onclick="prevStep()">Previous</button>
+            <button class="training-btn" onclick="nextStep()">Next</button>
+            <button class="training-btn" onclick="skipTraining()">Skip</button>
+        </div>
+    </div>
+
+    <!-- Score Display -->
+    <div class="score-display" id="scoreDisplay">
+        <div class="score-header">Training Score</div>
+        <div class="score-item">
+            <span>Data Entry:</span>
+            <span id="dataScore">0</span>/40
+        </div>
+        <div class="score-item">
+            <span>Process Flow:</span>
+            <span id="processScore">0</span>/30
+        </div>
+        <div class="score-item">
+            <span>Speed:</span>
+            <span id="speedScore">0</span>/20
+        </div>
+        <div class="score-item">
+            <span>Navigation:</span>
+            <span id="navScore">0</span>/10
+        </div>
+        <div class="score-total">
+            Total: <span id="totalScore">0</span>%
+        </div>
+    </div>
+
+    <!-- Modal Template -->
+    <div class="modal" id="modal">
+        <div class="modal-header">
+            <span id="modalTitle">Title</span>
+            <span class="modal-close" onclick="closeModal()">×</span>
+        </div>
+        <div class="modal-body" id="modalBody">
+            Content
+        </div>
+        <div class="modal-footer">
+            <button class="form-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Dropdown Menus -->
+    <div class="dropdown-menu" id="fileMenu">
+        <div class="dropdown-item">New</div>
+        <div class="dropdown-item">Open</div>
+        <div class="dropdown-item">Save</div>
+        <div class="dropdown-item">Print</div>
+        <div class="dropdown-item">Exit</div>
+    </div>
+
+    <div class="dropdown-menu" id="modulesMenu">
+        <div class="dropdown-item" onclick="openForm('cockpit')">Main Menu</div>
+        <div class="dropdown-item">Sales - A/R</div>
+        <div class="dropdown-item">Purchasing - A/P</div>
+        <div class="dropdown-item">Business Partners</div>
+        <div class="dropdown-item">Inventory</div>
+        <div class="dropdown-item">Production</div>
+        <div class="dropdown-item">MRP</div>
+        <div class="dropdown-item">Service</div>
+        <div class="dropdown-item">Human Resources</div>
+        <div class="dropdown-item">Reports</div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <script>
+        // Global Variables
+        let currentForm = 'cockpit';
+        let currentMode = 'view';
+        let trainingMode = true;
+        let currentScenario = null;
+        let currentStep = 0;
+        let startTime = Date.now();
+        let scores = {
+            dataEntry: 0,
+            processFlow: 0,
+            speed: 0,
+            navigation: 0
+        };
+
+        // Mock Data
+        const mockData = {
+            customers: [
+                { code: 'C20001', name: 'ร้านอาหารจ่าหมูจุ่ม', type: 'Restaurant', contact: 'คุณสมชาย', phone: '02-123-4567' },
+                { code: 'C20002', name: 'โรงแรมกรุงเทพ', type: 'Hotel', contact: 'คุณสมหญิง', phone: '02-234-5678' },
+                { code: 'C20003', name: 'คุณสมใจ', type: 'Individual', contact: 'คุณสมใจ', phone: '081-234-5678' },
+                { code: 'C20004', name: 'ตลาดสดเจริญกรุง', type: 'Distributor', contact: 'คุณสมศักดิ์', phone: '02-345-6789' }
+            ],
+            vendors: [
+                { code: 'V30001', name: 'โรงฆ่าสุกรแม่วงค์', contact: 'คุณวงค์', phone: '02-456-7890' },
+                { code: 'V30002', name: 'บริษัท เนื้อดี จำกัด', contact: 'คุณดี', phone: '02-567-8901' }
+            ],
+            items: [
+                { code: 'PORK-001', name: 'เนื้อสันคอนอก เกรด A', group: 'เนื้อสด', uom: 'KG', price: 280, cost: 220 },
+                { code: 'PORK-002', name: 'เนื้อสันในใส เกรด A', group: 'เนื้อสด', uom: 'KG', price: 320, cost: 250 },
+                { code: 'PROC-001', name: 'หมูแฮมยี่ห้อดัง', group: 'ผลิตภัณฑ์แปรรูป', uom: 'PCS', price: 450, cost: 350 }
+            ]
+        };
+
+        // Training Scenarios
+        const scenarios = {
+            1: {
+                name: 'เพิ่มลูกค้าใหม่และทำการขายครั้งแรก',
+                steps: [
+                    {
+                        instruction: 'คลิกที่เมนู Sales - A/R แล้วเลือก Business Partner Master',
+                        target: 'businessPartner',
+                        validate: () => currentForm === 'businessPartnerForm'
+                    },
+                    {
+                        instruction: 'คลิกปุ่ม Add Mode (➕) เพื่อเพิ่มข้อมูลลูกค้าใหม่',
+                        target: 'addMode',
+                        validate: () => currentMode === 'add'
+                    },
+                    {
+                        instruction: 'กรอก BP Code: C20005',
+                        target: 'bpCode',
+                        validate: () => document.getElementById('bpCode').value === 'C20005'
+                    },
+                    {
+                        instruction: 'กรอก BP Name: ร้านสุกี้หม้อไฟ',
+                        target: 'bpName',
+                        validate: () => document.getElementById('bpName').value === 'ร้านสุกี้หม้อไฟ'
+                    },
+                    {
+                        instruction: 'เลือก BP Type: Customer',
+                        target: 'bpType',
+                        validate: () => document.getElementById('bpType').value === 'C'
+                    },
+                    {
+                        instruction: 'คลิกแท็บ Accounting เพื่อกำหนดเงื่อนไขการชำระเงิน',
+                        target: 'accounting',
+                        validate: () => document.querySelector('#accounting-tab').classList.contains('active')
+                    },
+                    {
+                        instruction: 'เลือก Payment Terms: Net 30 Days',
+                        target: 'paymentTerms',
+                        validate: () => document.getElementById('paymentTerms').value === 'NET30'
+                    },
+                    {
+                        instruction: 'กำหนด Credit Limit: 50000',
+                        target: 'creditLimit',
+                        validate: () => document.getElementById('creditLimit').value === '50000'
+                    },
+                    {
+                        instruction: 'คลิกปุ่ม OK เพื่อบันทึกข้อมูล',
+                        target: 'saveBtn',
+                        validate: () => true // Check save action
+                    },
+                    {
+                        instruction: 'ตอนนี้เราจะสร้าง Sales Order คลิกที่เมนู Sales Order',
+                        target: 'salesOrder',
+                        validate: () => currentForm === 'salesOrderForm'
+                    }
+                ]
+            },
+            2: {
+                name: 'การสั่งซื้อและรับของ',
+                steps: [
+                    {
+                        instruction: 'คลิกที่เมนู Purchasing - A/P แล้วเลือก Purchase Order',
+                        target: 'purchaseOrder',
+                        validate: () => currentForm === 'purchaseOrderForm'
+                    }
+                    // Add more steps...
+                ]
+            },
+            3: {
+                name: 'การจัดการสต็อกและรายงาน',
+                steps: [
+                    {
+                        instruction: 'คลิกที่เมนู Inventory แล้วเลือก Inventory Counting',
+                        target: 'inventoryCounting',
+                        validate: () => currentForm === 'inventoryCountingForm'
+                    }
+                    // Add more steps...
+                ]
+            }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProgress();
+            setupKeyboardShortcuts();
+            if (trainingMode) {
+                showWelcomeMessage();
+            }
+        });
+
+        // Navigation Functions
+        function toggleModule(moduleId) {
+            const module = document.getElementById(moduleId);
+            module.classList.toggle('expanded');
+            const arrow = module.querySelector('.nav-module-header span');
+            arrow.textContent = module.classList.contains('expanded') ? '▼' : '▶';
+            
+            // Score navigation
+            scores.navigation = Math.min(scores.navigation + 1, 10);
+        }
+
+        function openForm(formName) {
+            // Hide all forms
+            document.querySelectorAll('.sap-form').forEach(form => {
+                form.style.display = 'none';
+            });
+            document.getElementById('cockpit').style.display = 'none';
+            
+            // Show selected form
+            if (formName === 'cockpit') {
+                document.getElementById('cockpit').style.display = 'block';
+            } else {
+                const formId = formName + 'Form';
+                const form = document.getElementById(formId);
+                if (form) {
+                    form.style.display = 'block';
+                    currentForm = formId;
+                } else {
+                    showMessage('Form under development');
+                }
+            }
+            
+            updateStatusBar();
+        }
+
+        // Mode Functions
+        function setMode(mode) {
+            currentMode = mode;
+            document.getElementById('currentMode').textContent = mode.charAt(0).toUpperCase() + mode.slice(1);
+            
+            if (mode === 'add') {
+                clearForm();
+                enableFormFields(true);
+            } else if (mode === 'find') {
+                enableFormFields(true);
+                showMessage('Enter search criteria and press Find');
+            } else if (mode === 'update') {
+                enableFormFields(true);
+            }
+            
+            updateStatusBar();
+        }
+
+        // Form Functions
+        function saveRecord() {
+            showLoading();
+            
+            setTimeout(() => {
+                hideLoading();
+                
+                // Validate form
+                if (validateCurrentForm()) {
+                    scores.dataEntry = Math.min(scores.dataEntry + 10, 40);
+                    showMessage('Record saved successfully');
+                    setMode('view');
+                    
+                    if (currentScenario) {
+                        checkStepCompletion();
+                    }
+                } else {
+                    showMessage('Please fill all required fields', 'error');
+                }
+            }, 500);
+        }
+
+        function cancelRecord() {
+            if (confirm('Cancel without saving?')) {
+                setMode('view');
+                clearForm();
+            }
+        }
+
+        function clearForm() {
+            const inputs = document.querySelectorAll('.form-input');
+            inputs.forEach(input => {
+                if (input.type !== 'select-one') {
+                    input.value = '';
+                }
+            });
+        }
+
+        function enableFormFields(enable) {
+            const inputs = document.querySelectorAll('.form-input');
+            inputs.forEach(input => {
+                input.disabled = !enable;
+            });
+        }
+
+        function validateCurrentForm() {
+            // Basic validation
+            const requiredFields = document.querySelectorAll('.form-input[required]');
+            for (let field of requiredFields) {
+                if (!field.value) {
+                    field.style.borderColor = 'red';
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // Tab Functions
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Training Functions
+        function startScenario(scenarioId) {
+            currentScenario = scenarios[scenarioId];
+            currentStep = 0;
+            startTime = Date.now();
+            
+            showTrainingPanel();
+            showStep();
+        }
+
+        function showStep() {
+            if (!currentScenario || currentStep >= currentScenario.steps.length) {
+                completeScenario();
+                return;
+            }
+            
+            const step = currentScenario.steps[currentStep];
+            document.getElementById('trainingContent').innerHTML = `
+                <strong>Step ${currentStep + 1}/${currentScenario.steps.length}</strong><br>
+                ${step.instruction}
+            `;
+            
+            // Highlight target element
+            removeHighlights();
+            if (step.target) {
+                const element = document.getElementById(step.target) || 
+                               document.querySelector(`[onclick*="${step.target}"]`);
+                if (element) {
+                    element.classList.add('highlight');
+                }
+            }
+        }
+
+        function nextStep() {
+            const step = currentScenario.steps[currentStep];
+            if (step.validate && step.validate()) {
+                scores.processFlow = Math.min(scores.processFlow + 3, 30);
+                currentStep++;
+                showStep();
+            } else {
+                showMessage('Please complete the current step correctly', 'error');
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 0) {
+                currentStep--;
+                showStep();
+            }
+        }
+
+        function skipTraining() {
+            if (confirm('Skip this training scenario?')) {
+                hideTrainingPanel();
+                currentScenario = null;
+            }
+        }
+
+        function completeScenario() {
+            const timeTaken = (Date.now() - startTime) / 1000 / 60; // minutes
+            const expectedTime = 45; // minutes
+            
+            scores.speed = Math.max(0, Math.min(20, Math.round(20 * (expectedTime / timeTaken))));
+            
+            calculateTotalScore();
+            showCompletionMessage();
+            saveProgress();
+        }
+
+        function showTrainingPanel() {
+            document.getElementById('trainingOverlay').style.display = 'block';
+            document.getElementById('trainingPanel').style.display = 'block';
+        }
+
+        function hideTrainingPanel() {
+            document.getElementById('trainingOverlay').style.display = 'none';
+            document.getElementById('trainingPanel').style.display = 'none';
+            removeHighlights();
+        }
+
+        function toggleTraining() {
+            trainingMode = !trainingMode;
+            if (trainingMode) {
+                showMessage('Training Mode Activated');
+            } else {
+                showMessage('Training Mode Deactivated');
+            }
+        }
+
+        function removeHighlights() {
+            document.querySelectorAll('.highlight').forEach(el => {
+                el.classList.remove('highlight');
+            });
+        }
+
+        // Score Functions
+        function showScore() {
+            calculateTotalScore();
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            scoreDisplay.style.display = scoreDisplay.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function calculateTotalScore() {
+            const total = scores.dataEntry + scores.processFlow + scores.speed + scores.navigation;
+            
+            document.getElementById('dataScore').textContent = scores.dataEntry;
+            document.getElementById('processScore').textContent = scores.processFlow;
+            document.getElementById('speedScore').textContent = scores.speed;
+            document.getElementById('navScore').textContent = scores.navigation;
+            document.getElementById('totalScore').textContent = total;
+            
+            return total;
+        }
+
+        // Utility Functions
+        function showMessage(message, type = 'info') {
+            const modal = document.getElementById('modal');
+            document.getElementById('modalTitle').textContent = type === 'error' ? 'Error' : 'Information';
+            document.getElementById('modalBody').textContent = message;
+            modal.style.display = 'block';
+            
+            setTimeout(() => {
+                closeModal();
+            }, 3000);
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+        }
+
+        function updateStatusBar() {
+            const statusText = `Mode: ${currentMode.toUpperCase()} | Form: ${currentForm}`;
+            document.querySelector('.sap-statusbar span').textContent = statusText;
+        }
+
+        // Link Arrow Functions
+        function showBPList() {
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <div class="sap-grid" style="max-height: 300px; overflow-y: auto;">
+                    <div class="grid-header">
+                        <div class="grid-cell">Code</div>
+                        <div class="grid-cell">Name</div>
+                        <div class="grid-cell">Type</div>
+                    </div>
+                    ${mockData.customers.map(c => `
+                        <div class="grid-row" onclick="selectBP('${c.code}', '${c.name}')">
+                            <div class="grid-cell">${c.code}</div>
+                            <div class="grid-cell">${c.name}</div>
+                            <div class="grid-cell">${c.type}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            document.getElementById('modalTitle').textContent = 'List of Business Partners';
+            document.getElementById('modal').style.display = 'block';
+        }
+
+        function selectBP(code, name) {
+            if (currentForm === 'businessPartnerForm') {
+                document.getElementById('bpCode').value = code;
+                document.getElementById('bpName').value = name;
+            } else if (currentForm === 'salesOrderForm') {
+                document.getElementById('soCustomer').value = code;
+                document.getElementById('soCustomerName').value = name;
+                // Auto-fill contact info
+                const customer = mockData.customers.find(c => c.code === code);
+                if (customer) {
+                    document.getElementById('soContact').value = customer.contact;
+                }
+            }
+            closeModal();
+        }
+
+        // Dropdown Functions
+        function showDropdown(menuId, event) {
+            // Hide all dropdowns
+            document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                menu.style.display = 'none';
+            });
+            
+            const dropdown = document.getElementById(menuId);
+            dropdown.style.display = 'block';
+            dropdown.style.left = event.target.offsetLeft + 'px';
+            dropdown.style.top = (event.target.offsetTop + event.target.offsetHeight) + 'px';
+        }
+
+        // Click outside to close dropdown
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.sap-menu-item')) {
+                document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                    menu.style.display = 'none';
+                });
+            }
+        });
+
+        // Keyboard Shortcuts
+        function setupKeyboardShortcuts() {
+            document.addEventListener('keydown', function(event) {
+                if (event.ctrlKey) {
+                    switch(event.key) {
+                        case 'a':
+                            event.preventDefault();
+                            setMode('add');
+                            break;
+                        case 'f':
+                            event.preventDefault();
+                            setMode('find');
+                            break;
+                        case 's':
+                            event.preventDefault();
+                            saveRecord();
+                            break;
+                    }
+                } else if (event.key === 'F1') {
+                    event.preventDefault();
+                    showHelp();
+                }
+            });
+        }
+
+        // Help Function
+        function showHelp() {
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <h3>SAP Business One Shortcuts</h3>
+                <p><strong>Ctrl+A:</strong> Add Mode</p>
+                <p><strong>Ctrl+F:</strong> Find Mode</p>
+                <p><strong>Ctrl+S:</strong> Save Record</p>
+                <p><strong>F1:</strong> Help</p>
+                <p><strong>Tab:</strong> Next Field</p>
+                <p><strong>Shift+Tab:</strong> Previous Field</p>
+                <br>
+                <h3>Training Tips</h3>
+                <p>• Follow the highlighted elements</p>
+                <p>• Complete each step carefully</p>
+                <p>• Your score depends on accuracy and speed</p>
+            `;
+            
+            document.getElementById('modalTitle').textContent = 'Help - SAP Business One Training';
+            document.getElementById('modal').style.display = 'block';
+        }
+
+        // Navigation Functions
+        function navigateFirst() {
+            showMessage('Navigated to first record');
+        }
+
+        function navigatePrev() {
+            showMessage('Navigated to previous record');
+        }
+
+        function navigateNext() {
+            showMessage('Navigated to next record');
+        }
+
+        function navigateLast() {
+            showMessage('Navigated to last record');
+        }
+
+        // Copy Functions
+        function copyToDelivery() {
+            if (confirm('Copy this Sales Order to Delivery?')) {
+                showLoading();
+                setTimeout(() => {
+                    hideLoading();
+                    showMessage('Delivery document created successfully');
+                    // In real implementation, would open Delivery form with data
+                }, 1000);
+            }
+        }
+
+        // Progress Functions
+        function saveProgress() {
+            const progress = {
+                scores: scores,
+                completedScenarios: [],
+                totalTime: (Date.now() - startTime) / 1000 / 60
+            };
+            localStorage.setItem('sapTrainingProgress', JSON.stringify(progress));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('sapTrainingProgress');
+            if (saved) {
+                const progress = JSON.parse(saved);
+                scores = progress.scores || scores;
+                calculateTotalScore();
+            }
+        }
+
+        function viewProgress() {
+            const modalBody = document.getElementById('modalBody');
+            const total = calculateTotalScore();
+            const level = getSkillLevel(total);
+            
+            modalBody.innerHTML = `
+                <h3>Your Training Progress</h3>
+                <div style="margin: 20px 0;">
+                    <p><strong>Overall Score:</strong> ${total}%</p>
+                    <p><strong>Skill Level:</strong> ${level.name} ${level.stars}</p>
+                    <p><strong>Modules Completed:</strong> 3/12</p>
+                    <p><strong>Total Training Time:</strong> 2.5 hours</p>
+                </div>
+                <div style="background: #f0f0f0; padding: 10px; border-radius: 4px;">
+                    <p><strong>Next Steps:</strong></p>
+                    <p>• Complete Scenario 2: Purchase Order Process</p>
+                    <p>• Practice Inventory Management</p>
+                    <p>• Learn Financial Reports</p>
+                </div>
+            `;
+            
+            document.getElementById('modalTitle').textContent = 'Training Progress';
+            document.getElementById('modal').style.display = 'block';
+        }
+
+        function getSkillLevel(score) {
+            if (score >= 90) return { name: 'SAP Expert', stars: '⭐⭐⭐⭐' };
+            if (score >= 80) return { name: 'Advanced User', stars: '⭐⭐⭐' };
+            if (score >= 70) return { name: 'Intermediate User', stars: '⭐⭐' };
+            if (score >= 60) return { name: 'Basic User', stars: '⭐' };
+            return { name: 'Need Re-training', stars: '' };
+        }
+
+        function viewCertificate() {
+            const total = calculateTotalScore();
+            if (total < 80) {
+                showMessage('You need a score of 80% or higher to receive a certificate');
+                return;
+            }
+            
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <div style="text-align: center; padding: 20px; border: 2px solid #2E4A87;">
+                    <h2 style="color: #2E4A87;">Certificate of Completion</h2>
+                    <p style="margin: 20px 0;">This is to certify that</p>
+                    <h3 style="color: #2E4A87;">Trainee User</h3>
+                    <p>has successfully completed</p>
+                    <h3>SAP Business One Basic Training</h3>
+                    <p>for Pork Business Operations</p>
+                    <p style="margin: 20px 0;">Score: ${total}%</p>
+                    <p>Date: ${new Date().toLocaleDateString('th-TH')}</p>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="form-btn" onclick="window.print()">Print Certificate</button>
+                </div>
+            `;
+            
+            document.getElementById('modalTitle').textContent = 'Training Certificate';
+            document.getElementById('modal').style.display = 'block';
+        }
+
+        function continueLearning() {
+            startScenario(1);
+        }
+
+        function showWelcomeMessage() {
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <h3>ยินดีต้อนรับสู่ SAP Business One Training System</h3>
+                <p>ระบบฝึกอบรมนี้จะช่วยให้คุณเรียนรู้การใช้งาน SAP Business One สำหรับธุรกิจเนื้อสุกรและผลิตภัณฑ์แปรรูป</p>
+                <br>
+                <h4>วิธีการใช้งาน:</h4>
+                <p>1. เลือก Training Scenario จากเมนู Training Center</p>
+                <p>2. ทำตามคำแนะนำแบบ Step-by-Step</p>
+                <p>3. ระบบจะให้คะแนนตามความถูกต้องและความเร็ว</p>
+                <p>4. เมื่อผ่านการฝึกอบรม 80% ขึ้นไป จะได้รับใบประกาศนียบัตร</p>
+                <br>
+                <p><strong>เริ่มต้นโดยคลิกที่ Training Center ในเมนูด้านซ้าย</strong></p>
+            `;
+            
+            document.getElementById('modalTitle').textContent = 'Welcome to SAP B1 Training';
+            document.getElementById('modal').style.display = 'block';
+        }
+
+        function showCompletionMessage() {
+            const total = calculateTotalScore();
+            const level = getSkillLevel(total);
+            
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <h3>Scenario Completed!</h3>
+                <div style="text-align: center; margin: 20px 0;">
+                    <div style="font-size: 48px;">${level.stars}</div>
+                    <h2 style="color: #2E4A87;">${level.name}</h2>
+                    <p style="font-size: 24px; font-weight: bold;">${total}%</p>
+                </div>
+                <div style="margin: 20px 0;">
+                    <p><strong>Data Entry:</strong> ${scores.dataEntry}/40</p>
+                    <p><strong>Process Flow:</strong> ${scores.processFlow}/30</p>
+                    <p><strong>Speed:</strong> ${scores.speed}/20</p>
+                    <p><strong>Navigation:</strong> ${scores.navigation}/10</p>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="training-btn" onclick="closeModal(); viewProgress();">View Progress</button>
+                </div>
+            `;
+            
+            document.getElementById('modalTitle').textContent = 'Training Complete';
+            document.getElementById('modal').style.display = 'block';
+        }
+
+        // Auto-save every 5 minutes
+        setInterval(saveProgress, 300000);
+
+        // Prevent accidental page refresh
+        window.addEventListener('beforeunload', function(e) {
+            if (currentScenario) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+    </script>
+</body>
+</html>
